@@ -4,11 +4,13 @@
 // ─────────────────────────────────────────────────────────────
 
 export const firebaseConfig = {
-  apiKey:        "PASTE_API_KEY_HERE",
-  authDomain:    "your-project.firebaseapp.com",
-  databaseURL:   "https://your-project-default-rtdb.firebaseio.com",
-  projectId:     "your-project",
-  appId:         "PASTE_APP_ID_HERE"
+  apiKey:            "AIzaSyBVMCK9IyHSNeM4dmoPYnL2fAb8T-u3jRc",
+  authDomain:        "smart-ev-charger-90cea.firebaseapp.com",
+  databaseURL:       "https://smart-ev-charger-90cea-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:         "smart-ev-charger-90cea",
+  storageBucket:     "smart-ev-charger-90cea.firebasestorage.app",
+  messagingSenderId: "917543986754",
+  appId:             "1:917543986754:web:d54a180822965228aa6fdb"
 };
 
 /*
@@ -30,7 +32,8 @@ export const firebaseConfig = {
         {
           "rules": {
             "status":  { ".read": true,  ".write": true },
-            "control": { ".read": true,  ".write": true }
+            "control": { ".read": true,  ".write": true },
+            "logs":    { ".read": true,  ".write": true }
           }
         }
 

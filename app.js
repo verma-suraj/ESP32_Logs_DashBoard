@@ -114,6 +114,33 @@ toggleEl.addEventListener("change", async (e) => {
   }
 });
 
+// ── Device logs ──
+const logBox     = $("logBox");
+const autoscroll = $("autoscroll");
+
+onValue(ref(db, "logs"), (snap) => {
+  const d = snap.val() || {};
+  const entries = Object.values(d)
+    .filter(Boolean)
+    .sort((a, b) => (a.t || 0) - (b.t || 0));
+
+  if (!entries.length) {
+    logBox.textContent = "no logs yet…";
+    return;
+  }
+
+  logBox.innerHTML = entries.map((e) => {
+    const lvl = (e.lvl || "info").toLowerCase();
+    const ts  = e.t ? new Date(e.t).toLocaleTimeString() : "";
+    const msg = String(e.msg || "").replace(/[<&>]/g, (c) =>
+      ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c])
+    );
+    return `<span class="ts">${ts}</span><span class="lvl-${lvl}">${msg}</span>`;
+  }).join("\n");
+
+  if (autoscroll.checked) logBox.scrollTop = logBox.scrollHeight;
+});
+
 // ── Liveness indicator ──
 setInterval(() => {
   const age = Date.now() - lastUpdate;
